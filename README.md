@@ -1,58 +1,106 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Student Registration System with Authentication
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+This is my Laravel project for our individual exam. It is a simple Student Registration System with a login and registration feature. Users need to create an account and log in before they can access the system.
 
-## About Laravel
+## What the System Can Do
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Register a new account and log in.
+- Add and view student information.
+- Add and view departments.
+- Add and view courses.
+- Add a profile for each student.
+- Enroll students in different courses.
+- Prevent duplicate records from being added.
+- Limit login attempts after 5 incorrect passwords.
+- Prevent users who are not logged in from accessing the main system.
+- Redirect users after adding records to avoid duplicate submissions when refreshing the page.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Technologies Used
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP
+- Laravel 13
+- SQLite
+- HTML
+- CSS
 
-## Learning Laravel
+## What You Need Before Running the Project
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Make sure you have these installed:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.3 or higher
+- Composer
+- Laragon
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## How to Run the Project
 
-## Agentic Development
+1. Clone the repository:
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+   ```bash
+   git clone https://github.com/mooooo000oo00o/student-auth-exam.git
+   ```
 
-```bash
-composer require laravel/boost --dev
+2. Go inside the project folder:
 
-php artisan boost:install
-```
+   ```bash
+   cd student-auth-exam
+   ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+3. Install the required packages:
 
-## Contributing
+   ```bash
+   composer install
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+4. Create a copy of the environment file:
 
-## Code of Conduct
+   ```powershell
+   Copy-Item .env.example .env
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+5. Generate the application key:
 
-## Security Vulnerabilities
+   ```bash
+   php artisan key:generate
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+6. Create the SQLite database file:
 
-## License
+   ```powershell
+   New-Item database/database.sqlite -ItemType File
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+7. Open the `.env` file and make sure the database connection is set to SQLite:
+
+   ```env
+   DB_CONNECTION=sqlite
+   DB_DATABASE=database/database.sqlite
+   ```
+
+8. Create the database tables:
+
+   ```bash
+   php artisan migrate
+   ```
+
+9. Start the Laravel server:
+
+   ```bash
+   php artisan serve
+   ```
+
+10. Open this link in your browser:
+
+   http://127.0.0.1:8000
+
+## How to Use
+
+1. Register an account first.
+2. Log in using your account.
+3. Once logged in, you can access the Student Registration System.
+4. Add students, departments, courses, and student profiles.
+5. Enroll students in courses.
+6. Log out when you're done.
+
+## GitHub Repository
+
+https://github.com/mooooo000oo00o/student-auth-exam
