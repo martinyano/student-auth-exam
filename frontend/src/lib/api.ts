@@ -21,6 +21,16 @@ export type RegisterResponse = {
   user: ApiUser;
 };
 
+export type LoginPayload = {
+  email: string;
+  password: string;
+};
+
+export type LoginResponse = {
+  message: string;
+  user: ApiUser;
+};
+
 const API_URL = process.env.EXPO_PUBLIC_API_URL ?? "http://localhost:8000";
 
 async function request<T>(path: string, options: RequestInit): Promise<T> {
@@ -48,6 +58,13 @@ async function request<T>(path: string, options: RequestInit): Promise<T> {
 
 export function register(payload: RegisterPayload) {
   return request<RegisterResponse>("/api/register", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function login(payload: LoginPayload) {
+  return request<LoginResponse>("/api/login", {
     method: "POST",
     body: JSON.stringify(payload),
   });

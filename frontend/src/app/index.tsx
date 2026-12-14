@@ -5,6 +5,9 @@ export default function Index() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Student Auth</Text>
+      <Link href="/login" style={styles.link}>
+        Go to Login
+      </Link>
       <Link href="/register" style={styles.link}>
         Go to Register
       </Link>

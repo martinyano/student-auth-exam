@@ -173,7 +173,7 @@ export default function RegisterScreen() {
 
           <View style={styles.footer}>
             <Text style={styles.footerText}>Already have an account?</Text>
-            <Link href="/" style={styles.link}>
+            <Link href="/login" style={styles.link}>
               Sign in
             </Link>
           </View>
@@ -320,3 +320,4 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
 });
+
