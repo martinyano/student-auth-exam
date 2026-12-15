@@ -1,13 +1,17 @@
 import MyLink from "@/components/links";
 import { Link } from "expo-router";
-import { Text, View, StyleSheet } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>
-        Welcome!  
-      </Text> 
+      <Text style={styles.title}>Student Auth</Text>
+      <Link href="/login" style={styles.link}>
+        Go to Login
+      </Link>
+      <Link href="/register" style={styles.link}>
+        Go to Register
+      </Link>
       <MyLink />
     </View>
   );
@@ -18,10 +22,20 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "gray",
+    gap: 12,
+    padding: 24,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "700",
+  },
+  link: {
+    color: "#1d4ed8",
+    fontSize: 16,
+    fontWeight: "600",
   },
   text: {
     color: "green",
-    fontWeight: "bold"
-  }
+    fontWeight: "bold",
+  },
 });
